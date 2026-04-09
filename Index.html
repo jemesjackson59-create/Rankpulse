@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RankPulse — Daily AI SEO Reports for Your Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --dark: #0F0F0A;
+    --green: #1A3A1A;
+    --green-light: #D4EDD4;
+    --green-accent: #2A6B2A;
+    --amber: #C4831A;
+    --amber-light: #FDF0D8;
+    --text: #1A1A14;
+    --muted: #6B6B5A;
+    --border: #E0DDD4;
+    --white: #FFFFFF;
+    --card: #FFFFFF;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Instrument Serif', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+
+  /* NAV */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 2rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
+  .nav-logo { font-family: var(--serif); font-size: 1.4rem; color: var(--dark); }
+  .nav-logo span { color: var(--green-accent); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta { background: var(--dark); color: var(--bg); padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; transition: opacity .2s; }
+  .nav-cta:hover { opacity: .85; color: var(--bg); }
+
+  /* HERO */
+  .hero { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-left {}
+  .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--green-light); color: var(--green-accent); font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem; }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+  h1 { font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1.15; color: var(--dark); margin-bottom: 1.2rem; }
+  h1 em { font-style: italic; color: var(--green-accent); }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; max-width: 480px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { background: var(--dark); color: var(--bg); padding: 13px 28px; border-radius: 8px; font-size: 15px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: opacity .2s; }
+  .btn-primary:hover { opacity: .85; }
+  .btn-secondary { background: transparent; color: var(--dark); padding: 13px 28px; border-radius: 8px; font-size: 15px; border: 1.5px solid var(--border); cursor: pointer; text-decoration: none; transition: border-color .2s; }
+  .btn-secondary:hover { border-color: var(--dark); }
+  .hero-trust { margin-top: 2rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .trust-dots { display: flex; gap: -4px; }
+  .trust-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--green-light); border: 2px solid var(--bg); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: var(--green-accent); margin-left: -6px; }
+  .trust-dot:first-child { margin-left: 0; }
+
+  /* REPORT CARD */
+  .hero-right { position: relative; }
+  .report-card { background: var(--dark); border-radius: 16px; padding: 1.5rem; font-family: var(--mono); font-size: 12px; color: #8A8A7A; line-height: 1.9; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
+  .rc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #1E1E18; }
+  .rc-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--green-accent); display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 14px; font-weight: 500; color: white; flex-shrink: 0; }
+  .rc-name { font-family: var(--sans); font-size: 13px; font-weight: 500; color: #E8E8D8; }
+  .rc-date { font-size: 11px; color: #5A5A4A; }
+  .rc-title { font-family: var(--sans); font-size: 14px; font-weight: 500; color: #E8E8D8; margin-bottom: 1rem; }
+  .rc-section { font-family: var(--sans); font-size: 11px; font-weight: 500; color: #5A8A5A; letter-spacing: .08em; text-transform: uppercase; margin: .8rem 0 .4rem; }
+  .rc-metric { display: flex; justify-content: space-between; align-items: center; }
+  .rc-up { color: #5ACD5A; font-weight: 500; }
+  .rc-down { color: #CD5A5A; }
+  .rc-white { color: #E8E8D8; }
+  .rc-badge { display: inline-block; background: #1A3A1A; color: #5ACD5A; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-family: var(--sans); }
+  .floating-badge { position: absolute; top: -16px; right: -16px; background: var(--amber-light); border: 1px solid var(--amber); border-radius: 10px; padding: 8px 14px; font-size: 12px; color: var(--amber); font-weight: 500; }
+
+  /* SOCIAL PROOF BAR */
+  .proof-bar { background: var(--dark); padding: 1.2rem 2rem; }
+  .proof-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .proof-stat { text-align: center; }
+  .proof-stat .num { font-family: var(--serif); font-size: 2rem; color: var(--bg); }
+  .proof-stat .lbl { font-size: 12px; color: #6B6B5A; }
+
+  /* FEATURES */
+  .features { max-width: 1100px; margin: 5rem auto; padding: 0 2rem; }
+  .features-head { text-align: center; margin-bottom: 3rem; }
+  .features-head h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--dark); margin-bottom: .6rem; }
+  .features-head p { color: var(--muted); font-size: 1rem; }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .feat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; transition: box-shadow .2s; }
+  .feat-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.08); }
+  .feat-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 1rem; }
+  .feat-card h3 { font-size: 15px; font-weight: 500; margin-bottom: .5rem; }
+  .feat-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* PRICING */
+  .pricing { max-width: 1100px; margin: 5rem auto; padding: 0 2rem; }
+  .pricing-head { text-align: center; margin-bottom: 3rem; }
+  .pricing-head h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--dark); margin-bottom: .6rem; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; }
+  .price-card.featured { background: var(--dark); border-color: var(--dark); }
+  .price-card .plan { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .6rem; }
+  .price-card.featured .plan { color: #6B8A6B; }
+  .price-card .amount { font-family: var(--serif); font-size: 2.8rem; color: var(--dark); }
+  .price-card.featured .amount { color: var(--bg); }
+  .price-card .per { font-size: 13px; color: var(--muted); margin-bottom: 1.5rem; }
+  .price-card.featured .per { color: #6B6B5A; }
+  .price-list { list-style: none; margin-bottom: 1.8rem; }
+  .price-list li { font-size: 13px; color: var(--muted); padding: 5px 0; display: flex; gap: 8px; align-items: flex-start; }
+  .price-list li::before { content: '✓'; color: var(--green-accent); font-weight: 500; flex-shrink: 0; }
+  .price-card.featured .price-list li { color: #9A9A8A; }
+  .price-card.featured .price-list li::before { color: #5ACD5A; }
+  .price-btn { width: 100%; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1.5px solid var(--border); background: transparent; color: var(--dark); transition: all .2s; }
+  .price-btn:hover { background: var(--dark); color: var(--bg); border-color: var(--dark); }
+  .price-card.featured .price-btn { background: var(--bg); color: var(--dark); border-color: var(--bg); }
+  .price-card.featured .price-btn:hover { opacity: .85; }
+  .popular-badge { display: inline-block; background: var(--green-accent); color: white; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-bottom: .8rem; }
+
+  /* SAMPLE REPORT */
+  .sample { background: var(--dark); padding: 5rem 2rem; }
+  .sample-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .sample-left h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--bg); margin-bottom: 1rem; }
+  .sample-left p { color: #8A8A7A; font-size: 1rem; line-height: 1.75; margin-bottom: 1.5rem; }
+  .sample-right { background: #0A0A06; border-radius: 14px; padding: 1.5rem; font-family: var(--mono); font-size: 11.5px; color: #6A6A5A; line-height: 2; }
+  .sr-hdr { color: #C4CD8A; font-weight: 500; font-size: 13px; margin-bottom: .3rem; }
+  .sr-green { color: #5ACD5A; }
+  .sr-white { color: #E8E8D8; }
+  .sr-amber { color: #CDAA5A; }
+  .sr-section { color: #4A8A4A; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin: .8rem 0 .2rem; font-family: var(--sans); }
+
+  /* TESTIMONIALS */
+  .testi { max-width: 1100px; margin: 5rem auto; padding: 0 2rem; }
+  .testi h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--dark); text-align: center; margin-bottom: 3rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+  .testi-text { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: var(--green-accent); }
+  .testi-name { font-size: 13px; font-weight: 500; }
+  .testi-role { font-size: 11px; color: var(--muted); }
+  .stars { color: var(--amber); font-size: 13px; margin-bottom: .5rem; }
+
+  /* CTA */
+  .cta-section { background: var(--green); padding: 5rem 2rem; text-align: center; }
+  .cta-section h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--bg); margin-bottom: 1rem; }
+  .cta-section p { color: #8AB48A; font-size: 1rem; margin-bottom: 2rem; }
+  .cta-section .btn-primary { background: var(--bg); color: var(--dark); font-size: 16px; padding: 15px 36px; }
+  .trial-note { margin-top: 1rem; font-size: 13px; color: #6A8A6A; }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 2rem; text-align: center; }
+  footer p { font-size: 13px; color: #4A4A3A; }
+  footer span { color: #6B6B5A; }
+
+  @media(max-width:768px){
+    .hero{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem 2rem}
+    .features-grid,.pricing-grid,.testi-grid{grid-template-columns:1fr}
+    .sample-inner{grid-template-columns:1fr}
+    .proof-inner{gap:.5rem}
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Rank<span>Pulse</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#sample">Sample Report</a>
+    <a href="#pricing" class="nav-cta">Start Free Trial</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="pill"><span class="pill-dot"></span>AI-powered · Delivered daily</div>
+    <h1>Your website's SEO, <em>reported</em> every morning.</h1>
+    <p class="hero-sub">RankPulse sends you a beautiful daily SEO report — search clicks, top pages, keyword rankings, and growth trends. Know exactly how your site is performing without logging into anything.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Start 14-day free trial</a>
+      <a href="#sample" class="btn-secondary">See sample report</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-dots">
+        <div class="trust-dot">JM</div>
+        <div class="trust-dot">SK</div>
+        <div class="trust-dot">AR</div>
+        <div class="trust-dot">LP</div>
+      </div>
+      <span>Join 200+ website owners getting daily reports</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="floating-badge">+211% search clicks ↑</div>
+    <div class="report-card">
+      <div class="rc-header">
+        <div class="rc-avatar">R</div>
+        <div>
+          <div class="rc-name">RankPulse AI</div>
+          <div class="rc-date">Daily SEO Report — April 8, 2026 · 6:00 AM</div>
+        </div>
+      </div>
+      <div class="rc-title">Good morning! Here's your site performance:</div>
+      <div class="rc-section">Key Metrics</div>
+      <div class="rc-metric"><span>Sessions</span><span class="rc-white">2,136 <span class="rc-up">↑ +8.2%</span></span></div>
+      <div class="rc-metric"><span>Users</span><span class="rc-white">1,762 <span class="rc-up">↑ +5.1%</span></span></div>
+      <div class="rc-metric"><span>Pageviews</span><span class="rc-white">5,416 <span class="rc-up">↑ +12.4%</span></span></div>
+      <div class="rc-metric"><span>Conversions</span><span class="rc-white">17 <span class="rc-up">↑ +3</span></span></div>
+      <div class="rc-section">Search Performance</div>
+      <div class="rc-metric"><span>Search clicks</span><span class="rc-up">+211.2% ↑↑</span></div>
+      <div class="rc-metric"><span>Impressions</span><span class="rc-up">+189.5% ↑↑</span></div>
+      <div class="rc-metric"><span>CTR</span><span class="rc-white">7.64% <span class="rc-up">(+299%)</span></span></div>
+      <div class="rc-section">Top Query Today</div>
+      <div class="rc-metric"><span class="rc-amber">#1 your-brand-name</span><span class="rc-white">249 clicks</span></div>
+      <br>
+      <span class="rc-badge">Weekly trend: STRONG GROWTH</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-inner">
+    <div class="proof-stat"><div class="num">200+</div><div class="lbl">Active clients</div></div>
+    <div class="proof-stat"><div class="num">14</div><div class="lbl">Days free trial</div></div>
+    <div class="proof-stat"><div class="num">6AM</div><div class="lbl">Daily delivery</div></div>
+    <div class="proof-stat"><div class="num">+211%</div><div class="lbl">Avg search growth</div></div>
+    <div class="proof-stat"><div class="num">$0</div><div class="lbl">Setup cost</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-head">
+    <h2>Everything you need to track your SEO</h2>
+    <p>No dashboards to log into. No spreadsheets to update. Just a clear report in your inbox every morning.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <h3>Daily email delivery</h3>
+      <p>Your report lands in your inbox every morning at 6AM — before your workday starts. Formatted, readable, and actionable.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔍</div>
+      <h3>Search performance tracking</h3>
+      <p>See exactly which keywords are bringing people to your site, your click-through rates, and how you rank vs last week.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📈</div>
+      <h3>Growth trend analysis</h3>
+      <p>Week-over-week and month-over-month comparisons so you always know if you're moving in the right direction.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🏆</div>
+      <h3>Top pages report</h3>
+      <p>Know which pages are performing best and which need attention. Focus your energy where it actually matters.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <h3>Zero setup complexity</h3>
+      <p>Connect your Google Search Console in 2 minutes. We handle everything else. You get reports — that's it.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📋</div>
+      <h3>Monthly PDF summary</h3>
+      <p>A beautiful monthly summary PDF showing your full progress. Share it with your team or keep it for records.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-head">
+    <h2>Simple, transparent pricing</h2>
+    <p>Start free for 14 days. Cancel anytime. No contracts.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="plan">Starter</div>
+      <div class="amount">$97</div>
+      <div class="per">/month · billed monthly</div>
+      <ul class="price-list">
+        <li>Weekly SEO report</li>
+        <li>5 pages tracked</li>
+        <li>Search Console data</li>
+        <li>Email delivery</li>
+        <li>14-day free trial</li>
+      </ul>
+      <button class="price-btn" onclick="openGumroad('starter')">Start free trial</button>
+    </div>
+    <div class="price-card featured">
+      <span class="popular-badge">Most popular</span>
+      <div class="plan">Growth</div>
+      <div class="amount">$297</div>
+      <div class="per">/month · billed monthly</div>
+      <ul class="price-list">
+        <li>Daily SEO report (6AM)</li>
+        <li>20 pages tracked</li>
+        <li>Top queries + CTR data</li>
+        <li>Weekly trend analysis</li>
+        <li>Monthly PDF summary</li>
+        <li>Priority email support</li>
+        <li>14-day free trial</li>
+      </ul>
+      <button class="price-btn" onclick="openGumroad('growth')">Start free trial</button>
+    </div>
+    <div class="price-card">
+      <div class="plan">Agency</div>
+      <div class="amount">$597</div>
+      <div class="per">/month · billed monthly</div>
+      <ul class="price-list">
+        <li>Daily reports + instant alerts</li>
+        <li>Unlimited pages</li>
+        <li>Competitor keyword tracking</li>
+        <li>Monthly strategy call (30 min)</li>
+        <li>White-label reports</li>
+        <li>Multiple site support</li>
+        <li>14-day free trial</li>
+      </ul>
+      <button class="price-btn" onclick="openGumroad('agency')">Start free trial</button>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE REPORT -->
+<section class="sample" id="sample">
+  <div class="sample-inner">
+    <div class="sample-left">
+      <h2>This is what lands in your inbox every morning</h2>
+      <p>Clean, readable, and packed with the exact numbers you need to know. No fluff. No noise. Just your site's performance — served to you before 6AM.</p>
+      <p>This is a real report format. The numbers are from a real site that grew search clicks by +211% in 6 weeks using this exact tracking.</p>
+      <a href="#pricing" class="btn-primary" style="display:inline-block;margin-top:.5rem">Get your first report free</a>
+    </div>
+    <div class="sample-right">
+      <div class="sr-hdr">RankPulse · Daily SEO Report</div>
+      <div style="color:#3A3A2A;margin-bottom:.8rem">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+      <span class="sr-white">Date:</span> April 8, 2026 | 06:00 AM<br>
+      <span class="sr-white">Site:</span> yourwebsite.com<br><br>
+      <div class="sr-section">Key Metrics</div>
+      · Sessions: <span class="sr-white">2,136</span> <span class="sr-green">(+8.2% vs yesterday)</span><br>
+      · Users: <span class="sr-white">1,762</span> <span class="sr-green">(+5.1%)</span><br>
+      · Pageviews: <span class="sr-white">5,416</span> <span class="sr-green">(+12.4%)</span><br>
+      · Conversions: <span class="sr-white">17</span> <span class="sr-green">(+3 today)</span><br><br>
+      <div class="sr-section">Search Performance</div>
+      · Clicks: <span class="sr-green">+211.2% ↑↑ MAJOR GAIN</span><br>
+      · Impressions: <span class="sr-green">+189.5% ↑↑</span><br>
+      · Avg CTR: <span class="sr-white">7.64%</span> <span class="sr-green">(+299%)</span><br>
+      · Avg Position: <span class="sr-white">4.2</span> <span class="sr-green">(↑ from 8.1)</span><br><br>
+      <div class="sr-section">Top Queries Today</div>
+      1. <span class="sr-amber">your-brand</span> · 249 clicks · 69.75% CTR<br>
+      2. <span class="sr-amber">brand keyword</span> · 217 clicks · 58.6%<br>
+      3. <span class="sr-amber">product name</span> · 17 clicks · 82.4%<br><br>
+      <div class="sr-section">Top Pages</div>
+      · / (homepage) · <span class="sr-white">1,168 views</span><br>
+      · /products · <span class="sr-white">776 views</span><br>
+      · /about · <span class="sr-white">395 views</span><br><br>
+      <div style="color:#2A4A2A;margin-bottom:.4rem">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+      <span class="sr-green">Status: STRONG GROWTH WEEK ✓</span><br>
+      <span style="color:#3A3A2A">Powered by RankPulse AI · rankpulse.io</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <h2>What our clients say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I used to spend an hour every Monday checking GA4 and Search Console. Now I just read my RankPulse report at breakfast. I actually look forward to it."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JM</div>
+        <div><div class="testi-name">James M.</div><div class="testi-role">E-commerce founder</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"My search clicks went up 211% in the first 6 weeks. I didn't change anything — I just finally knew what was working. Worth every penny."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SK</div>
+        <div><div class="testi-name">Sarah K.</div><div class="testi-role">Shopify store owner</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I resell this to all 12 of my agency clients. They think I built something custom. White-label reports are a game changer for my business."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AR</div>
+        <div><div class="testi-name">Alex R.</div><div class="testi-role">Digital agency owner</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Start knowing your numbers tomorrow morning.</h2>
+  <p>14 days free. No credit card required. Cancel anytime. Setup takes 2 minutes.</p>
+  <a href="#pricing" class="btn-primary">Get my free 14-day trial</a>
+  <p class="trial-note">✓ No credit card &nbsp;·&nbsp; ✓ Cancel anytime &nbsp;·&nbsp; ✓ First report tomorrow at 6AM</p>
+</section>
+
+<footer>
+  <p>© 2026 RankPulse. All rights reserved. &nbsp;<span>|</span>&nbsp; Built for website owners who want clarity, not complexity.</p>
+</footer>
+
+<script>
+function openGumroad(plan) {
+  const urls = {
+    starter: 'https://gumroad.com',
+    growth: 'https://gumroad.com',
+    agency: 'https://gumroad.com'
+  };
+  alert('ACTION REQUIRED: Replace this with your Gumroad link for the ' + plan.toUpperCase() + ' plan.\n\nGo to gumroad.com → Create product → Set as subscription at $' + (plan==='starter'?97:plan==='growth'?297:597) + '/mo → Copy link → Replace this URL in the code.');
+}
+</script>
+</body>
+</html>
